@@ -1,35 +1,39 @@
 class LevelrailCli < Formula
   desc "Command line client for Levelrail, a self-hosted deployment platform"
   homepage "https://levelrail.com"
-  version "1.5.17"
+  version "1.5.18"
   license "Apache-2.0"
+
+  conflicts_with "levelrail", because: "both install bin/levelrail-cli"
+
+  deprecate! date: "2026-11-30", because: "the CLI is now in homebrew-core, install it with: brew install levelrail"
 
   on_macos do
     on_arm do
-      url "https://github.com/glincker/levelrail/releases/download/v1.5.17/levelrail-cli-darwin-arm64"
-      sha256 "3900b6f34ac169065df10341b5d485c0f77a879593508a8aed3a619faad22afa"
+      url "https://github.com/glincker/levelrail/releases/download/v1.5.18/levelrail-cli-darwin-arm64"
+      sha256 "123b1bcd7bcbfd049119c41ebc9a4ffecbe618fbc34ef302f9ba8660f47aa4e6"
     end
     on_intel do
-      url "https://github.com/glincker/levelrail/releases/download/v1.5.17/levelrail-cli-darwin-amd64"
-      sha256 "1d9a73f63151bc071c0f7a5a6229a5f658aa2f7cb289058bb87b9224aabc2c2e"
+      url "https://github.com/glincker/levelrail/releases/download/v1.5.18/levelrail-cli-darwin-amd64"
+      sha256 "caec739a3b534102000305a3657786ab882565bbd3be05aee3218a31099b5d80"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/glincker/levelrail/releases/download/v1.5.17/levelrail-cli-linux-arm64"
-      sha256 "db97a9999ce0ac8b9ca1664675057d350ea1c87f9a41541fe2996b0128c77e38"
+      url "https://github.com/glincker/levelrail/releases/download/v1.5.18/levelrail-cli-linux-arm64"
+      sha256 "c215b612aac7f3374eceebb3ba5ac935e23bb0af1f464fb864cf4bdd672ac751"
     end
     on_intel do
-      url "https://github.com/glincker/levelrail/releases/download/v1.5.17/levelrail-cli-linux-amd64"
-      sha256 "8c33fd1d42964ed3ba76ce4fdf3d09d8afeb1f9cf15028c2ca4be95627e62e71"
+      url "https://github.com/glincker/levelrail/releases/download/v1.5.18/levelrail-cli-linux-amd64"
+      sha256 "e3a082d0389e2ebf480d5ce7aea6536cb54a62a4bd9c172ea53fd49fbcea4734"
     end
   end
 
   def install
     bin.install Dir["levelrail-cli-*"].first => "levelrail-cli"
     chmod 0555, bin/"levelrail-cli"
-    generate_completions_from_executable(bin/"levelrail-cli", "completion")
+    generate_completions_from_executable(bin/"levelrail-cli", "completion", base_name: "levelrail-cli")
   end
 
   test do
