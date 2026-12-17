@@ -5,13 +5,13 @@
 class GitIncognito < Formula
   desc "Keep private notes, agent rules and plans beside a public repo without leaking them"
   homepage "https://github.com/glincker/git-incognito"
-  version "0.9.1"
+  version "0.10.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/glincker/git-incognito/releases/download/v0.9.1/git-incognito_0.9.1_darwin_amd64.tar.gz"
-      sha256 "1f8b7a6432477aba167017440d80abfae51334a3e8735c244f7512382cd61014"
+      url "https://github.com/glincker/git-incognito/releases/download/v0.10.0/git-incognito_0.10.0_darwin_amd64.tar.gz"
+      sha256 "c5a9f625ef4b9fbacadfef5fba4e9ddf29125bd37e8e41839f1bd3182a123193"
 
       define_method(:install) do
         bin.install "git-incognito"
@@ -19,8 +19,8 @@ class GitIncognito < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/glincker/git-incognito/releases/download/v0.9.1/git-incognito_0.9.1_darwin_arm64.tar.gz"
-      sha256 "62dcd7249b935d695248ac3d53666629c6272626bdf33ee20c59df490f629785"
+      url "https://github.com/glincker/git-incognito/releases/download/v0.10.0/git-incognito_0.10.0_darwin_arm64.tar.gz"
+      sha256 "36b7f2989c2999a219894646e028e5d9009a084938c837f237f289546c5f7133"
 
       define_method(:install) do
         bin.install "git-incognito"
@@ -31,16 +31,16 @@ class GitIncognito < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/glincker/git-incognito/releases/download/v0.9.1/git-incognito_0.9.1_linux_amd64.tar.gz"
-      sha256 "b0ba01b5e5d6cade3b1e7993c3332189308173608565b812e6b738106aae4da8"
+      url "https://github.com/glincker/git-incognito/releases/download/v0.10.0/git-incognito_0.10.0_linux_amd64.tar.gz"
+      sha256 "748d74bc3ca149f42f7ea21340f0d705f43217c191ad9a1391bb9aafed3bbeb2"
       define_method(:install) do
         bin.install "git-incognito"
         bin.install "git-incognitor"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/glincker/git-incognito/releases/download/v0.9.1/git-incognito_0.9.1_linux_arm64.tar.gz"
-      sha256 "471a5773945ca9a2a90190c1ed03db5c7cc2be8ca93720efa81364901cb82a5f"
+      url "https://github.com/glincker/git-incognito/releases/download/v0.10.0/git-incognito_0.10.0_linux_arm64.tar.gz"
+      sha256 "7bb5da7e5775e01e51d3ea0a6c1c25bb9c0f0ab64cc2f63f37ae842770f7b40a"
       define_method(:install) do
         bin.install "git-incognito"
         bin.install "git-incognitor"
