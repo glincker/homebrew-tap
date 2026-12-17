@@ -1,0 +1,24 @@
+{
+    "version": "0.9.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/glincker/git-incognito/releases/download/v0.9.0/git-incognito_0.9.0_windows_amd64.zip",
+            "bin": [
+                "git-incognito.exe",
+                "git-incognitor.exe"
+            ],
+            "hash": "185970cd14734974c582cc4729ed5a5856a1c8abda6559ab16dce106ad144d1d"
+        },
+        "arm64": {
+            "url": "https://github.com/glincker/git-incognito/releases/download/v0.9.0/git-incognito_0.9.0_windows_arm64.zip",
+            "bin": [
+                "git-incognitor.exe",
+                "git-incognito.exe"
+            ],
+            "hash": "bed6a7d7ff8d816d2ea78a82debda71604977eccaddfe6451b7f9ad8c7ba8b40"
+        }
+    },
+    "homepage": "https://github.com/glincker/git-incognito",
+    "license": "MIT",
+    "description": "Keep private notes, agent rules and plans beside a public repo without leaking them"
+}
