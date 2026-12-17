@@ -1,21 +1,21 @@
 {
-    "version": "0.9.0",
+    "version": "0.9.1",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/glincker/git-incognito/releases/download/v0.9.0/git-incognito_0.9.0_windows_amd64.zip",
-            "bin": [
-                "git-incognito.exe",
-                "git-incognitor.exe"
-            ],
-            "hash": "185970cd14734974c582cc4729ed5a5856a1c8abda6559ab16dce106ad144d1d"
-        },
-        "arm64": {
-            "url": "https://github.com/glincker/git-incognito/releases/download/v0.9.0/git-incognito_0.9.0_windows_arm64.zip",
+            "url": "https://github.com/glincker/git-incognito/releases/download/v0.9.1/git-incognito_0.9.1_windows_amd64.zip",
             "bin": [
                 "git-incognitor.exe",
                 "git-incognito.exe"
             ],
-            "hash": "bed6a7d7ff8d816d2ea78a82debda71604977eccaddfe6451b7f9ad8c7ba8b40"
+            "hash": "febcd8b79cf9fc761e767bf6e94f11bb3b2ed248e8afba57f62c46dc7dfd924e"
+        },
+        "arm64": {
+            "url": "https://github.com/glincker/git-incognito/releases/download/v0.9.1/git-incognito_0.9.1_windows_arm64.zip",
+            "bin": [
+                "git-incognito.exe",
+                "git-incognitor.exe"
+            ],
+            "hash": "f035a51d1d87e0d559052dfe3fccdd308e3e0203aba5a69f7467dc8cf9b84cea"
         }
     },
     "homepage": "https://github.com/glincker/git-incognito",
