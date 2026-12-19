@@ -1,19 +1,19 @@
 class LevelrailAgent < Formula
   desc "Node agent for Levelrail, a self-hosted deployment platform"
   homepage "https://levelrail.com"
-  version "1.8.1"
+  version "1.8.2"
   license "Apache-2.0"
 
   depends_on :macos
 
   on_macos do
     on_arm do
-      url "https://github.com/glincker/levelrail/releases/download/v1.8.1/levelrail-agent-darwin-arm64"
-      sha256 "7e8e85f8a3b73412283577083c52e4a7a6b78b6c57c09ad4d6c6e7201e6686db"
+      url "https://github.com/glincker/levelrail/releases/download/v1.8.2/levelrail-agent-darwin-arm64"
+      sha256 "dcec0450271d0f34549dadf80edf3a03b2cca820489d137d7cb963d98d65b48d"
     end
     on_intel do
-      url "https://github.com/glincker/levelrail/releases/download/v1.8.1/levelrail-agent-darwin-amd64"
-      sha256 "2d6485305137dc741a0e7e987a4dcf5aab732f8374cff3ad297b2cc6a2eeaac0"
+      url "https://github.com/glincker/levelrail/releases/download/v1.8.2/levelrail-agent-darwin-amd64"
+      sha256 "967e24a834a7bb2c0ab292e8e6803c0833510903bcad3609ec08579ad7552f53"
     end
   end
 
