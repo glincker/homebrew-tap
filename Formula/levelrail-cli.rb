@@ -1,7 +1,7 @@
 class LevelrailCli < Formula
   desc "Command line client for Levelrail, a self-hosted deployment platform"
   homepage "https://levelrail.com"
-  version "2.0.0"
+  version "2.1.0"
   license "Apache-2.0"
 
   conflicts_with "levelrail", because: "both install bin/levelrail-cli"
@@ -10,30 +10,32 @@ class LevelrailCli < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/glincker/levelrail/releases/download/v2.0.0/levelrail-cli-darwin-arm64"
-      sha256 "657022e1a0b9c99cad302c8861ca2c37ccf83add61031a27ab5da3f649ff83c1"
+      url "https://github.com/glincker/levelrail/releases/download/v2.1.0/levelrail-cli-darwin-arm64"
+      sha256 "cd3dbf0d18ffa434f7aa87727aac18e118fdd9b92d0d91bf8ed23519ee7897ad"
     end
     on_intel do
-      url "https://github.com/glincker/levelrail/releases/download/v2.0.0/levelrail-cli-darwin-amd64"
-      sha256 "7147b556ea76c54ddc446d5417b48bc5204052584cde23851a39b6ca4bbefa29"
+      url "https://github.com/glincker/levelrail/releases/download/v2.1.0/levelrail-cli-darwin-amd64"
+      sha256 "75b950a4d2f3a27c082e20ea231c2fe1eab2a98c13cbdb8b8bd3f6a7de5de5fc"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/glincker/levelrail/releases/download/v2.0.0/levelrail-cli-linux-arm64"
-      sha256 "23dd5ee4201e4c93beefc14d7da5e24b3e78a1f692d0b66a42a57de6e1ba7575"
+      url "https://github.com/glincker/levelrail/releases/download/v2.1.0/levelrail-cli-linux-arm64"
+      sha256 "5b66e1aaf56a7b8064d673131e06a5286478d16c91ed053e8b302201f0b40e24"
     end
     on_intel do
-      url "https://github.com/glincker/levelrail/releases/download/v2.0.0/levelrail-cli-linux-amd64"
-      sha256 "5de44a1e51b32a13ef4020391c1cb1462008036b69c045639db695f114ba524c"
+      url "https://github.com/glincker/levelrail/releases/download/v2.1.0/levelrail-cli-linux-amd64"
+      sha256 "d2f85f946e5afe83eade9011e250cf2d6d6fe9c0fb824ff2fa2a5408e220d667"
     end
   end
 
   def install
     bin.install Dir["levelrail-cli-*"].first => "levelrail-cli"
     chmod 0555, bin/"levelrail-cli"
+    bin.install_symlink "levelrail-cli" => "lrail"
     generate_completions_from_executable(bin/"levelrail-cli", "completion", base_name: "levelrail-cli")
+    generate_completions_from_executable(bin/"lrail", "completion", base_name: "lrail")
   end
 
   test do
