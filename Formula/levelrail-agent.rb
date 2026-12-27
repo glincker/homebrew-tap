@@ -1,19 +1,19 @@
 class LevelrailAgent < Formula
   desc "Node agent for Levelrail, a self-hosted deployment platform"
   homepage "https://levelrail.com"
-  version "2.1.0"
+  version "2.1.1"
   license "Apache-2.0"
 
   depends_on :macos
 
   on_macos do
     on_arm do
-      url "https://github.com/glincker/levelrail/releases/download/v2.1.0/levelrail-agent-darwin-arm64"
-      sha256 "f713a9684c14a85ae70b104f6d09f44d5a4321c20f79684f2ff7b754902f2ba5"
+      url "https://github.com/glincker/levelrail/releases/download/v2.1.1/levelrail-agent-darwin-arm64"
+      sha256 "6186ed1f0b0e433d885740be9e34259c3f9e12050df7cc6143677ae1c4b4db12"
     end
     on_intel do
-      url "https://github.com/glincker/levelrail/releases/download/v2.1.0/levelrail-agent-darwin-amd64"
-      sha256 "76024acf8810b8a60e894a4553347ba8fe149266ce23b2e7979faac3467603cb"
+      url "https://github.com/glincker/levelrail/releases/download/v2.1.1/levelrail-agent-darwin-amd64"
+      sha256 "1856100150123447acbc2c66d242db65ae721db0a35fb020e71f9dc180bac1d1"
     end
   end
 
@@ -51,23 +51,22 @@ class LevelrailAgent < Formula
   def caveats
     <<~EOS
       The agent needs a container runtime (Docker Desktop, OrbStack or Lima) and
-      is not notarized by Apple. Enrol it once in the foreground, with the values
-      from the node's join command in the Levelrail dashboard:
+      is not notarized by Apple.
 
-        APP_CONTROL_PLANE_ADDR=<host:port> APP_JOIN_TOKEN=<token> \\
-        APP_CA_FINGERPRINT=<fingerprint> \\
-        APP_AGENT_IDENTITY_FILE=#{var}/levelrail-agent/identity.json \\
-        levelrail-agent
+      To enrol, copy the macOS join command from the Levelrail dashboard (Nodes,
+      then Add node) or from `nodes join-token`, and paste it into a terminal.
+      It writes the long-lived settings, never the token, to
+      #{etc}/levelrail-agent.env and enrols in the foreground. The token expires
+      after 15 minutes. Running it again replaces that file, so re-add any lines
+      you added by hand.
 
-      Stop it with Ctrl-C once the node shows as connected, then put the
-      long-lived settings in #{etc}/levelrail-agent.env (one KEY=value per line):
-
-        APP_CONTROL_PLANE_ADDR=<host:port>
-        APP_CA_FINGERPRINT=<fingerprint>
-
-      Do not keep the join token in that file. Then start it at login with:
+      When the log prints "enrolled node_id=..." and the node shows as online,
+      press Ctrl-C and start it at login with:
 
         brew services start levelrail-agent
+
+      Do not start the service before this: without a saved identity it exits
+      and launchd keeps respawning it.
 
       State is stored in #{var}/levelrail-agent and logs in #{var}/log/levelrail-agent.log.
     EOS
