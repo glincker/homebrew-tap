@@ -1,19 +1,19 @@
 class LevelrailAgent < Formula
   desc "Node agent for Levelrail, a self-hosted deployment platform"
   homepage "https://levelrail.com"
-  version "2.1.4"
+  version "2.1.5"
   license "Apache-2.0"
 
   depends_on :macos
 
   on_macos do
     on_arm do
-      url "https://github.com/glincker/levelrail/releases/download/v2.1.4/levelrail-agent-darwin-arm64"
-      sha256 "064bb3602ac3638156fd7b4ca880ebc6e4a13620a87ff41cc6d22718b835cfef"
+      url "https://github.com/glincker/levelrail/releases/download/v2.1.5/levelrail-agent-darwin-arm64"
+      sha256 "3bff9a8722507f4ea6da50b9e68cf200c0000dfdd000e13b811437d505f0d0d8"
     end
     on_intel do
-      url "https://github.com/glincker/levelrail/releases/download/v2.1.4/levelrail-agent-darwin-amd64"
-      sha256 "2dc7af7b67a2487c16aaadaebed26e354ab3b75222bcf95ea1d257758de37b3f"
+      url "https://github.com/glincker/levelrail/releases/download/v2.1.5/levelrail-agent-darwin-amd64"
+      sha256 "82cc248885c6c0e824252e0ce99e66b6d306d299a2f6dff5ada74ee05591b007"
     end
   end
 
@@ -56,17 +56,12 @@ class LevelrailAgent < Formula
       To enrol, copy the macOS join command from the Levelrail dashboard (Nodes,
       then Add node) or from `nodes join-token`, and paste it into a terminal.
       It writes the long-lived settings, never the token, to
-      #{etc}/levelrail-agent.env and enrols in the foreground. The token expires
-      after 15 minutes. Running it again replaces that file, so re-add any lines
-      you added by hand.
+      #{etc}/levelrail-agent.env, enrols and then starts the service at login by
+      itself. The token expires after 15 minutes. Running it again replaces that
+      file, so re-add any lines you added by hand.
 
-      When the log prints "enrolled node_id=..." and the node shows as online,
-      press Ctrl-C and start it at login with:
-
-        brew services start levelrail-agent
-
-      Do not start the service before this: without a saved identity it exits
-      and launchd keeps respawning it.
+      Do not start the service before the node has enrolled: without a saved
+      identity it exits and launchd keeps respawning it.
 
       State is stored in #{var}/levelrail-agent and logs in #{var}/log/levelrail-agent.log.
     EOS
