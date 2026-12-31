@@ -1,7 +1,7 @@
 class LevelrailCli < Formula
   desc "Command line client for Levelrail, a self-hosted deployment platform"
   homepage "https://levelrail.com"
-  version "2.1.5"
+  version "2.1.6"
   license "Apache-2.0"
 
   conflicts_with "levelrail", because: "both install bin/levelrail-cli"
@@ -10,23 +10,23 @@ class LevelrailCli < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/glincker/levelrail/releases/download/v2.1.5/levelrail-cli-darwin-arm64"
-      sha256 "a1b0efdfa5878a6d085e08afcd3dea331d953b590c04965d57335d7c2a5df2c5"
+      url "https://github.com/glincker/levelrail/releases/download/v2.1.6/levelrail-cli-darwin-arm64"
+      sha256 "388bdc2616ee8cf7781091cced0489b7014da84970a22e75044991542057d137"
     end
     on_intel do
-      url "https://github.com/glincker/levelrail/releases/download/v2.1.5/levelrail-cli-darwin-amd64"
-      sha256 "61b9f6bb607856b715be8fd6020d489bf4e42ba6d4b8bd295fa888743d167e5a"
+      url "https://github.com/glincker/levelrail/releases/download/v2.1.6/levelrail-cli-darwin-amd64"
+      sha256 "cb669192691f579daf7844fc0a55a426b684b86b3c9f1506b5c504adeaa7d4c8"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/glincker/levelrail/releases/download/v2.1.5/levelrail-cli-linux-arm64"
-      sha256 "9d80d3a694bf12d34af1711d6a48bf714b2a8f634e0aa98f8e4cc10aa7a82839"
+      url "https://github.com/glincker/levelrail/releases/download/v2.1.6/levelrail-cli-linux-arm64"
+      sha256 "cfc6efe6812ecf2e82e56bbad48e35d47244e39b08822257ad0761f4556516ad"
     end
     on_intel do
-      url "https://github.com/glincker/levelrail/releases/download/v2.1.5/levelrail-cli-linux-amd64"
-      sha256 "d75a28ce73b9d30f4948f04fb543170719366887a58c81a66917e54a8c93bd19"
+      url "https://github.com/glincker/levelrail/releases/download/v2.1.6/levelrail-cli-linux-amd64"
+      sha256 "768083332993a2b75d0f342048a142430fa112d666b435a8705b62782e0d0d79"
     end
   end
 
